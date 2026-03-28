@@ -1,0 +1,297 @@
+:root {
+    --bg-dark: #050a14;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --accent-red: #ff3b3b;
+    --accent-blue: #1a73e8;
+    --accent-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-red));
+    --text-white: #FFFFFF;
+    --text-gray: rgba(255, 255, 255, 0.7);
+    --wa-green: #25D366;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    line-height: 1.4;
+}
+
+/* Background Decorations */
+.bg-blur {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.blur-1 {
+    top: -50px;
+    left: -50px;
+    background: var(--accent-red);
+}
+
+.blur-2 {
+    bottom: -50px;
+    right: -50px;
+    background: var(--accent-blue);
+}
+
+@keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, 40px) scale(1.1); }
+}
+
+.card-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 24px 120px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.profile-img-wrap {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    padding: 4px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    box-shadow: 0 15px 45px rgba(255, 59, 59, 0.2), 0 15px 45px rgba(26, 115, 232, 0.2);
+    position: relative;
+    overflow: hidden; /* Important for zooming */
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 7%; /* Focus on the face */
+    border-radius: 50%;
+    border: 3px solid var(--bg-dark);
+    transform: scale(1.9); /* Closer look, hides diploma */
+}
+
+.name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+}
+
+.name span {
+    color: var(--accent-red);
+    font-weight: 800;
+}
+
+.title {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.company-logo img {
+    height: 35px;
+    width: auto;
+    opacity: 0.8;
+    filter: brightness(1.2);
+}
+
+/* Grid Actions */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-white);
+    transition: var(--transition);
+}
+
+.icon-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.icon-box svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--accent-red);
+}
+
+.action-item span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.action-item:active .icon-box {
+    transform: scale(0.92);
+    background: rgba(255, 59, 59, 0.15);
+    border-color: var(--accent-red);
+}
+
+.action-item.wa .icon-box svg {
+    fill: var(--wa-green);
+    stroke: none;
+}
+
+/* Footer Actions */
+.footer-actions {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    padding: 20px 24px 30px;
+    background: linear-gradient(to top, var(--bg-dark) 80%, transparent);
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+}
+
+.btn {
+    flex: 1;
+    height: 60px;
+    border-radius: 30px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.btn-save {
+    background: var(--text-white);
+    color: var(--bg-dark);
+    padding-left: 8px;
+    box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+}
+
+.footer-avatar {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    border-radius: 50%;
+}
+
+.footer-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.online-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: var(--wa-green);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.btn-share {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-white);
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 140px;
+}
+
+.icon-share svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Desktop sizing */
+@media (min-width: 481px) {
+    .card-container {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 40px;
+        margin-top: 5vh;
+        background: rgba(18, 40, 76, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding-bottom: 40px;
+    }
+    .footer-actions {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        background: none;
+        padding-top: 0;
+    }
+}
